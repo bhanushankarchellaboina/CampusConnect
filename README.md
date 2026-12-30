@@ -1,4 +1,4 @@
-﻿# Campus Connect API
+# Campus Connect API
 
 A Flask API for reading events and creating or listing event registrations with Supabase.
 
@@ -32,3 +32,14 @@ The API root at `/` returns service and endpoint information. Available routes:
 4. Deploy. Render installs `backend/requirements.txt`, runs Gunicorn, and checks `/` for service health.
 
 The blueprint creates a web service named `campus-connect-api`. You can change the name in `render.yaml` before connecting it.
+## React frontend
+
+`frontend/` contains the Vite + React campus event hub. Configure `frontend/.env` from `.env.example` if Flask is not on localhost, then run `npm install` and `npm run dev`.
+
+Before enabling create/edit/delete and capacity-safe registration, apply `backend/migrations/001_event_capacity_and_profiles.sql` to the Supabase project. This adds event fields and attendee details expected by the interface and the transaction function used by registration.
+
+## Deploy the frontend to Vercel
+
+Import this repository in Vercel with `frontend` as the **Root Directory**. Use the Vite framework preset, `npm install`, `npm run build`, and `dist` as the output directory. The SPA fallback is configured in `frontend/vercel.json`.
+
+Set `VITE_API_URL` in Vercel for Production, Preview, and Development to the public HTTPS URL shown on the Render `campus-connect-api` service page. The expected default from `render.yaml` is `https://campus-connect-api.onrender.com`; use the dashboard URL if it differs. Redeploy after changing the value. Keep Supabase keys in Render only, never in Vercel or the frontend.

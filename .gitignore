@@ -1,4 +1,4 @@
-﻿# Python bytecode and caches
+# Python bytecode and caches
 __pycache__/
 *.py[cod]
 *$py.class
@@ -25,3 +25,7 @@ skills-lock.json
 *.log
 .coverage
 htmlcov/
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
