@@ -42,4 +42,4 @@ Before enabling create/edit/delete and capacity-safe registration, apply `backen
 
 Import this repository in Vercel with `frontend` as the **Root Directory**. Use the Vite framework preset, `npm install`, `npm run build`, and `dist` as the output directory. The SPA fallback is configured in `frontend/vercel.json`.
 
-Set `VITE_API_URL` in Vercel for Production, Preview, and Development to the public HTTPS URL shown on the Render `campus-connect-api` service page. The expected default from `render.yaml` is `https://campus-connect-api.onrender.com`; use the dashboard URL if it differs. Redeploy after changing the value. Keep Supabase keys in Render only, never in Vercel or the frontend.
+Set `VITE_API_URL` in Vercel for Production, Preview, and Development to the exact public HTTPS URL shown on the Render service page. Verify `GET <VITE_API_URL>/` returns this Flask API's JSON health response and `GET <VITE_API_URL>/api/events` returns HTTP 200 JSON before deploying the frontend. Do not infer the URL from the Render service name. Redeploy after changing the value. Keep Supabase keys in Render only, never in Vercel or the frontend.

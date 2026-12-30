@@ -23,10 +23,10 @@ Import this Git repository in Vercel and configure:
 `vercel.json` contains the build/output settings and an SPA fallback. Set this project environment variable for **Production**, **Preview**, and **Development** if those environments need the API:
 
 ```text
-VITE_API_URL=https://campus-connect-api.onrender.com
+VITE_API_URL=https://<the-flask-service-url-from-render>.onrender.com
 ```
 
-That URL follows the Render service name in the repository's `render.yaml`. If Render shows a different public service URL or you use a custom domain, use that exact HTTPS URL instead. Redeploy Vercel after changing the variable because Vite embeds `VITE_*` values at build time.
+Copy the exact public URL from the Render service page. Do not infer it from the service name: verify that `GET <VITE_API_URL>/` returns the Campus Connect Flask JSON health response and `GET <VITE_API_URL>/api/events` returns JSON with HTTP 200. Redeploy Vercel after changing the variable because Vite embeds `VITE_*` values at build time.
 
 For local development, keep `VITE_API_URL=http://localhost:5000` in `frontend/.env`.
 
