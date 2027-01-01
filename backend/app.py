@@ -38,7 +38,7 @@ def required_value(source, name):
 
 @app.get("/")
 def index():
-    return jsonify({"service": "Campus Connect API", "endpoints": [
+    return jsonify({"service": "Campus Connect API", "status": "ok", "supabase": "not_checked", "endpoints": [
         "GET /api/events",
         "GET /api/events/<id>",
         "POST /api/events",
@@ -49,6 +49,22 @@ def index():
         "GET /api/me/registrations?user_id=<id>",
         "GET /api/events/<id>/registrations?organizer_id=<id>",
     ]})
+
+
+@app.get("/health")
+def health():
+    """Check the API process and its required Supabase tables."""
+    try:
+        # A bounded, read-only query verifies credentials, connectivity, and
+        # access to the events table without exposing any database contents.
+        supabase.table("events").select("id").limit(1).execute()
+        return jsonify({"status": "ok", "supabase": "connected"})
+    except APIError as error:
+        app.logger.warning("Supabase health check failed: %s", getattr(error, "message", error))
+        return jsonify({"status": "error", "supabase": "unavailable"}), 503
+    except Exception:
+        app.logger.exception("Supabase health check failed")
+        return jsonify({"status": "error", "supabase": "unavailable"}), 503
 
 
 @app.get("/api/events")

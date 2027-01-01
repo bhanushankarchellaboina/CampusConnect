@@ -16,7 +16,7 @@ python backend/app.py
 
 Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in `backend/.env` before starting the app. Never commit `.env` files or service role keys.
 
-The API root at `/` returns service and endpoint information. Available routes:
+The API root at `/` returns service and endpoint information. `GET /health` checks Supabase connectivity and access to the events table. Available routes:
 
 - `GET /api/events`
 - `GET /api/events/<id>`
@@ -29,7 +29,7 @@ The API root at `/` returns service and endpoint information. Available routes:
 1. Push this repository to GitHub.
 2. In Render, choose **New → Blueprint** and connect the repository. Render reads `render.yaml` from the repository root.
 3. Enter `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` when prompted. Use your Supabase project URL and a publishable/anon key, never a service role key.
-4. Deploy. Render installs `backend/requirements.txt`, runs Gunicorn, and checks `/` for service health.
+4. Deploy. Render installs `backend/requirements.txt`, runs Gunicorn, and checks `/health` for API and Supabase health.
 
 The blueprint creates a web service named `campus-connect-api`. You can change the name in `render.yaml` before connecting it.
 ## React frontend

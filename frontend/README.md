@@ -32,7 +32,7 @@ For local development, keep `VITE_API_URL=http://localhost:5000` in `frontend/.e
 
 ## Flask and Supabase
 
-The Flask API should be deployed on Render from the repository root using the existing `render.yaml`; its health check is `GET /`. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in Render's environment settings. Do not put Supabase keys in Vercel or the frontend.
+The Flask API should be deployed on Render from the repository root using the existing `render.yaml`; its health check is `GET /health`, which verifies Supabase access to the events table. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in Render's environment settings. Do not put Supabase keys in Vercel or the frontend.
 
 The Flask API allows cross-origin requests and the GET, POST, PUT, PATCH, DELETE, and OPTIONS methods used by this frontend. Browser requests use JSON and no cookies. The API URL must use HTTPS in production.
 
