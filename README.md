@@ -36,10 +36,19 @@ The blueprint creates a web service named `campus-connect-api`. You can change t
 
 `frontend/` contains the Vite + React campus event hub. Configure `frontend/.env` from `.env.example` if Flask is not on localhost, then run `npm install` and `npm run dev`.
 
-Before enabling create/edit/delete and capacity-safe registration, apply `backend/migrations/001_event_capacity_and_profiles.sql` to the Supabase project. This adds event fields and attendee details expected by the interface and the transaction function used by registration.
+Apply `backend/migrations/001_event_capacity_and_profiles.sql`, then `backend/migrations/002_auth_and_authorization.sql`, in the Supabase SQL Editor. The second migration adds Supabase Auth profiles, organizer ownership, and database-enforced access policies. New accounts start as students; an administrator must grant organizer access.
 
 ## Deploy the frontend to Vercel
 
 Import this repository in Vercel with `frontend` as the **Root Directory**. Use the Vite framework preset, `npm install`, `npm run build`, and `dist` as the output directory. The SPA fallback is configured in `frontend/vercel.json`.
 
-Set `VITE_API_URL` in Vercel for Production, Preview, and Development to the exact public HTTPS URL shown on the Render service page. Verify `GET <VITE_API_URL>/` returns this Flask API's JSON health response and `GET <VITE_API_URL>/api/events` returns HTTP 200 JSON before deploying the frontend. Do not infer the URL from the Render service name. Redeploy after changing the value. Keep Supabase keys in Render only, never in Vercel or the frontend.
+Set `VITE_API_URL`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel. Use the Supabase project's publishable/anon key in the frontend; never put a service role key in Vercel or the frontend. Redeploy after changing these values.
+
+To grant an account organizer access after the user signs up, run this as a Supabase administrator (replace the email):
+
+```sql
+update public.profiles p
+set role = 'organizer'
+from auth.users u
+where p.user_id = u.id and lower(u.email) = lower('organizer@campus.edu');
+```
