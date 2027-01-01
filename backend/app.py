@@ -307,7 +307,7 @@ def list_event_registrations(event_id):
     try:
         event_response = (
             db().table("events")
-            .select("id")
+            .select("id,owner_id")
             .eq("id", event_id)
             .limit(1)
             .execute()
